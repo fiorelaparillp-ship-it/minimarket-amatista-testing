@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+test-output/
+capturas/
+node_modules/
+reporte-api.html

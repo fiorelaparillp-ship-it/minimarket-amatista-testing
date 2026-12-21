@@ -1,0 +1,9 @@
+caso,productoId,cantidad,subtotal,descuento,igv,total
+sin descuento (1 unidad),1,1,4.5,0.0,0.81,5.31
+sin descuento (2 unidades),1,2,9.0,0.0,1.62,10.62
+borde 4 unidades,1,4,18.0,0.0,3.24,21.24
+borde 5 unidades (5 %),1,5,22.5,1.13,3.85,25.22
+borde 9 unidades (5 %),2,9,89.1,4.46,15.24,99.88
+borde 10 unidades (10 %),7,10,15.0,1.5,2.43,15.93
+12 unidades (10 %),7,12,18.0,1.8,2.92,19.12
+precio con decimales,6,3,22.5,0.0,4.05,26.55

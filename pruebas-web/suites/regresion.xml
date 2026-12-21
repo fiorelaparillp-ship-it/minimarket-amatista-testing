@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- PRUEBAS DE REGRESIÓN: todo lo que tenga el grupo "regresion" -->
+<suite name="MiniMarket - Regresion">
+    <test name="Regresion completa">
+        <groups>
+            <run>
+                <include name="regresion"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="pruebas.ConexionTest"/>
+            <class name="pruebas.CatalogoBDTest"/>
+            <class name="pruebas.LoginBDTest"/>
+            <class name="pruebas.CompraBDTest"/>
+            <class name="pruebas.RegistroBDTest"/>
+            <class name="pruebas.RegistroDatosTest"/>
+            <class name="pruebas.ProductoPreparadoTest"/>
+            <class name="pruebas.LocalizadoresTest"/>
+            <class name="pruebas.ExcepcionesTest"/>
+            <class name="pruebas.EsperasTest"/>
+            <class name="pruebas.FlujoCompletoTest"/>
+        </classes>
+    </test>
+</suite>

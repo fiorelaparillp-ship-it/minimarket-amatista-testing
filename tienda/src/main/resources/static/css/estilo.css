@@ -1,0 +1,147 @@
+/* MiniMarket Amatista: tonos morados con acentos ámbar */
+:root {
+    --morado: #6d28d9;
+    --morado-osc: #4c1d95;
+    --morado-claro: #8b5cf6;
+    --lila: #f5f3ff;
+    --lila-2: #ede9fe;
+    --ambar: #f59e0b;
+    --texto: #1f1b2e;
+    --gris: #6b7280;
+    --verde: #15803d;
+    --naranja: #c2410c;
+    --rojo: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: linear-gradient(160deg, var(--lila) 0%, var(--lila-2) 100%);
+    min-height: 100vh;
+}
+
+/* ---------- Tarjeta de login y registro ---------- */
+.centro {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 16px;
+}
+
+.formulario {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 14px 40px rgba(76, 29, 149, .22);
+    border-top: 6px solid var(--morado);
+}
+
+.formulario .logo { display: block; width: 240px; max-width: 100%; margin: 0 auto 14px; }
+.formulario h1 { margin: 0 0 14px; font-size: 24px; color: var(--morado-osc); }
+
+label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: 14px; color: var(--morado-osc); }
+
+input[type="text"], input[type="password"], select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 2px solid var(--lila-2);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--texto);
+}
+input:focus, select:focus { outline: none; border-color: var(--morado-claro); }
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    background: var(--morado);
+    color: #fff;
+    transition: background .15s;
+}
+button:hover:not(:disabled) { background: var(--morado-osc); }
+button:disabled { background: #c4b5fd; cursor: not-allowed; }
+.formulario button { width: 100%; margin-top: 18px; }
+
+.error, .exito {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+.error { background: #fee2e2; color: var(--rojo); }
+.exito { background: #dcfce7; color: var(--verde); }
+
+.pie { margin: 16px 0 0; font-size: 14px; color: var(--gris); text-align: center; }
+a { color: var(--morado); font-weight: 600; }
+
+/* ---------- Barra superior ---------- */
+.barra {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, var(--morado-osc), var(--morado));
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(76, 29, 149, .35);
+}
+.barra .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+.barra .marca img { width: 40px; height: 40px; }
+.barra .marca span b { color: var(--ambar); }
+.barra .espacio { flex: 1; }
+.barra #bienvenida { font-weight: 600; }
+.barra button { background: var(--ambar); color: #3b2a00; padding: 8px 14px; }
+.barra button:hover:not(:disabled) { background: #fbbf24; }
+
+main.pagina { max-width: 1050px; margin: 0 auto; padding: 22px 16px 40px; }
+main.pagina h2 { color: var(--morado-osc); margin: 6px 0 14px; }
+
+/* ---------- Catálogo ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+.filtros input[type="text"] { flex: 2; min-width: 200px; }
+.filtros select { flex: 1; min-width: 150px; }
+#resultado { margin: 10px 2px 16px; color: var(--gris); font-weight: 600; }
+#cargando { color: var(--morado); font-weight: 700; margin: 10px 2px; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.tarjeta-producto {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(76, 29, 149, .14);
+    border-top: 5px solid var(--morado-claro);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tarjeta-producto h3 { margin: 0; font-size: 17px; color: var(--morado-osc); }
+.tarjeta-producto .categoria { margin: 0; font-size: 13px; color: var(--gris); }
+.tarjeta-producto .precio { font-size: 22px; font-weight: 800; color: var(--morado); }
+.estado { align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.estado.disponible { background: #dcfce7; color: var(--verde); }
+.estado.bajo { background: #ffedd5; color: var(--naranja); }
+.estado.agotado { background: #fee2e2; color: var(--rojo); }
+
+/* ---------- Compra ---------- */
+.compra { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 18px; padding: 24px;
+          box-shadow: 0 14px 40px rgba(76, 29, 149, .2); border-top: 6px solid var(--ambar); }
+.compra h2 { margin-top: 0; }
+.compra .dato { color: var(--gris); margin: 4px 0; }
+.resumen { margin: 16px 0 6px; border-radius: 12px; background: var(--lila); padding: 10px 14px; }
+.resumen div { display: flex; justify-content: space-between; padding: 5px 0; }
+.resumen .total { border-top: 2px dashed #c4b5fd; margin-top: 4px; padding-top: 9px; font-size: 19px; font-weight: 800; color: var(--morado-osc); }
+.acciones { display: flex; gap: 10px; margin-top: 18px; }
+.acciones button { flex: 1; }
+.acciones a { flex: 1; text-align: center; padding: 11px 18px; border-radius: 10px; background: #6b7280; color: #fff; text-decoration: none; }
+#codigoVenta { color: var(--gris); font-size: 14px; margin: 8px 2px 0; }

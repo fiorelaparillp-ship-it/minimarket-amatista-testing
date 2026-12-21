@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proyecto padre: junta los dos módulos en una sola ventana de IntelliJ -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>pe.edu.iestp.minimarket</groupId>
+    <artifactId>minimarket-amatista</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+    <name>MiniMarket Amatista - Proyecto final de Testing y Automatización</name>
+
+    <modules>
+        <module>tienda</module>        <!-- La tienda: API + páginas web + pruebas unitarias JUnit -->
+        <module>pruebas-web</module>   <!-- Selenium + Page Objects + TestNG + JDBC -->
+    </modules>
+</project>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MiniMarket Amatista - Comprar</title>
+    <link rel="icon" type="image/svg+xml" href="img/logo-icono.svg">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="barra"></div>
+<main class="pagina">
+    <section class="compra">
+        <h2 id="producto">Cargando...</h2>
+        <p class="dato" id="precio"></p>
+        <p class="dato" id="stock"></p>
+
+        <label for="cantidad">Cantidad</label>
+        <select id="cantidad">
+            <option value="1">1 unidad</option>
+            <option value="2">2 unidades</option>
+            <option value="3">3 unidades</option>
+            <option value="5">5 unidades</option>
+            <option value="10">10 unidades</option>
+            <option value="12">12 unidades</option>
+        </select>
+
+        <div class="resumen">
+            <div><span>Subtotal</span><span id="subtotal">S/ 0.00</span></div>
+            <div><span>Descuento</span><span id="descuento">S/ 0.00</span></div>
+            <div><span>IGV (18 %)</span><span id="igv">S/ 0.00</span></div>
+            <div class="total"><span>Total</span><span id="total">S/ 0.00</span></div>
+        </div>
+
+        <p id="mensaje" class="exito" hidden></p>
+        <p id="codigoVenta" hidden></p>
+        <p id="errorCompra" class="error" hidden></p>
+
+        <div class="acciones">
+            <button id="btnConfirmar" type="button">Confirmar compra</button>
+            <a id="btnVolver" href="catalogo.html">Volver al catálogo</a>
+        </div>
+    </section>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+    document.getElementById('barra').innerHTML = barraSuperior();
+    const cliente = exigirSesion();
+    const id = new URLSearchParams(window.location.search).get('id');
+
+    const lista = document.getElementById('cantidad');
+    const boton = document.getElementById('btnConfirmar');
+    const mensaje = document.getElementById('mensaje');
+    const codigo = document.getElementById('codigoVenta');
+    const errorCompra = document.getElementById('errorCompra');
+
+    async function cotizar() {
+        const r = await api('/api/compras/cotizar?productoId=' + id + '&cantidad=' + lista.value);
+        if (r.ok) {
+            document.getElementById('subtotal').textContent = soles(r.datos.subtotal);
+            document.getElementById('descuento').textContent = soles(r.datos.descuento);
+            document.getElementById('igv').textContent = soles(r.datos.igv);
+            document.getElementById('total').textContent = soles(r.datos.total);
+        }
+    }
+
+    async function cargarProducto() {
+        const r = await api('/api/productos/' + id);
+        if (!r.ok) { mostrar(errorCompra, r.datos ? r.datos.mensaje : 'Producto no encontrado'); boton.disabled = true; return; }
+        document.getElementById('producto').textContent = r.datos.nombre;
+        document.getElementById('precio').textContent = 'Precio: ' + soles(r.datos.precio);
+        document.getElementById('stock').textContent = 'Stock disponible: ' + r.datos.stock;
+        cotizar();
+    }
+
+    lista.addEventListener('change', () => { ocultar(errorCompra); cotizar(); });
+
+    boton.addEventListener('click', async () => {
+        ocultar(mensaje); ocultar(codigo); ocultar(errorCompra);
+        const r = await api('/api/ventas', enviarJson('POST', {
+            usuario: cliente.usuario, productoId: Number(id), cantidad: Number(lista.value)
+        }));
+        if (r.ok) {
+            mostrar(mensaje, r.datos.mensaje);
+            mostrar(codigo, 'Código de venta: ' + r.datos.codigo);
+            boton.disabled = true;
+            lista.disabled = true;
+        } else {
+            mostrar(errorCompra, r.datos ? r.datos.mensaje : 'No se pudo conectar con el servidor');
+        }
+    });
+
+    if (cliente) { cargarProducto(); }
+</script>
+</body>
+</html>
