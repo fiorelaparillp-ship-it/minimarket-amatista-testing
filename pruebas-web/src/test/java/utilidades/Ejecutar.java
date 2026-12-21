@@ -2,8 +2,6 @@ package utilidades;
 
 import org.testng.TestNG;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 // Ejecuta una suite de TestNG y genera el reporte HTML en pruebas-web/test-output
@@ -11,7 +9,7 @@ import java.util.List;
 public class Ejecutar {
 
     static void correr(String archivoSuite) {
-        String base = Files.exists(Path.of("suites")) ? "." : "pruebas-web";
+        String base = Rutas.moduloPruebas().toString();
         TestNG testng = new TestNG();
         testng.setTestSuites(List.of(base + "/suites/" + archivoSuite));
         testng.setOutputDirectory(base + "/test-output");
