@@ -68,3 +68,4 @@ Todo lo de este proyecto es propio de **MiniMarket Amatista**. Cada archivo indi
 | `FlujoCompletoTest` | Todo junto en una sola prueba | 7 a 15 |
 | `suites/humo.xml`, `regresion.xml` | Qué pruebas corre cada suite (8 y 36) | 14 |
 | `utilidades/Ejecutar*` | Ejecutan una suite y generan el reporte HTML | 14 |
+| `utilidades/Capturas` | Toma y guarda capturas de pantalla en `pruebas-web/capturas/` (las usa `PruebaBase`) | 14 |
