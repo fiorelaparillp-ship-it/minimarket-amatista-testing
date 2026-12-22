@@ -13,7 +13,7 @@ MiniMarketAmatista/
 ├── pruebas-web/             ← Selenium + Page Objects + TestNG + JDBC       (Sesiones 7 a 15)
 ├── sql/minimarket.sql       ← la base de datos
 ├── logo/                    ← logo en SVG y PNG
-└── docs/                    ← plan de pruebas, camino básico, guion y explicación de archivos
+└── docs/                    ← plan de pruebas, camino básico, guion, explicación de archivos, ramas y capturas
 ```
 
 ## PASO 0 – Requisitos
@@ -88,6 +88,10 @@ Necesita: **MySQL encendido**, base recién importada y **la tienda corriendo** 
 **Otro navegador:** `-Dnavegador=chrome` o `-Dnavegador=edge`.
 
 Al terminar revise en phpMyAdmin: **4 clientes, 11 productos y 1 venta**.
+
+**Capturas automáticas:** al ejecutar las pruebas de `pruebas-web`, cada prueba guarda una captura de pantalla en `pruebas-web/capturas/`
+(`…OK.png` si pasó, `…FALLO.png` si falló). Se pueden desactivar con `-Dcapturas=no` o limitar a los fallos con `-Dcapturas=fallos`.
+Más detalles y el trabajo con ramas de Git en `docs/05-ramas-y-capturas.md`.
 
 ## PASO 10 – Fase 6: Sustentación (Sesión 16)
 Siga `docs/03-guion-sustentacion.md` y reúna las capturas de su lista de evidencias.
