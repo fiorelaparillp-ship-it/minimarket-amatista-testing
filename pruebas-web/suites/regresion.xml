@@ -19,6 +19,7 @@
             <class name="pruebas.ExcepcionesTest"/>
             <class name="pruebas.EsperasTest"/>
             <class name="pruebas.FlujoCompletoTest"/>
+            <class name="pruebas.ServiciosTest"/>
         </classes>
     </test>
 </suite>
