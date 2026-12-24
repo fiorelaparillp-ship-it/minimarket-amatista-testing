@@ -6,7 +6,7 @@
 5. **Interfaz (2 min):** abrir un script de Selenium IDE; luego `LocalizadoresTest`, `ExcepcionesTest` y `EsperasTest` en WebDriver (explicar por qué `sinEsperaFalla` falla a propósito).
 6. **Patrones (1 min):** carpeta `pages/` (Page Object Model) y `PruebaBase` (ciclo de vida de TestNG).
 7. **Base de datos (2 min):** `FlujoCompletoTest` con pausa de 2 s: preparar → actuar → verificar en pantalla y BD → limpiar.
-8. **Resultados (1 min):** reportes de humo (8) y regresión (36) y la BD como al inicio (4 clientes, 11 productos, 1 venta).
+8. **Resultados (1 min):** reportes de humo (8) y regresión (48) y la BD como al inicio (4 clientes, 11 productos, 1 venta).
 9. **Conclusiones:** qué se automatizó, qué hallazgos se encontraron (H-01 a H-03) y qué mejoraría.
 
 ## Lista de evidencias (capturas)
