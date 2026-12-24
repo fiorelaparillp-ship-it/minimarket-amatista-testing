@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Servicios - MiniMarket</title><link rel="stylesheet" href="css/estilo.css">
+<style>fieldset label,fieldset input,fieldset select,fieldset button{display:inline-block;width:auto;margin:4px}fieldset{margin:10px}.caja{display:inline-block;border:1px solid #777;padding:12px;margin:6px;user-select:none}
+#submenu,#menu{display:none}#zonaMenu:hover #submenu{display:block}
+#zonaMenu{position:relative}#submenu{position:absolute;left:0;top:100%;background:#fff}
+#zonaCookies{position:relative;height:50px}#cookies{position:absolute;inset:0;background:#333;color:#fff}</style></head><body>
+<h1>Servicios del MiniMarket</h1>
+<fieldset><legend>Pago y entrega</legend>
+<input type="radio" name="pago" id="efectivo" value="Efectivo" checked><label for="efectivo">Efectivo</label>
+<input type="radio" name="pago" id="yape" value="Yape"><label for="yape">Yape</label><br>
+<input type="checkbox" id="bolsa"><label for="bolsa">Bolsa</label>
+<select id="extras" multiple><option>Boleta</option><option>Delivery</option></select>
+<input type="file" id="foto"><br>
+<button id="btnPedido">Registrar pedido</button> <button id="btnLimpiar">Limpiar</button><p id="resumen"></p></fieldset>
+<fieldset><legend>Alertas y ventanas</legend>
+<button id="btnAlerta">Alerta</button><button id="btnConfirmar">Vaciar carrito</button><button id="btnPrompt">Cupón</button>
+<button id="btnVentana">Abrir ayuda</button><a id="enlace" href="ayuda.html" target="_blank">Ayuda en pestaña</a>
+<p id="resultado"></p></fieldset>
+<iframe name="marcoBuscador" src="buscador.html"></iframe>
+<fieldset><legend>Ratón</legend>
+<div id="zonaMenu" class="caja">Servicios<div id="submenu"><button id="horarios">Horarios</button></div></div>
+<div id="doble" class="caja">Doble clic</div><div id="derecho" class="caja">Clic derecho</div>
+<div id="menu"><button id="devolver">Devolver producto</button></div><br>
+<div id="producto" class="caja">Arroz</div><div id="carrito" class="caja">Carrito</div></fieldset>
+<fieldset><legend>Otros</legend><span id="pregunta"></span><input id="respuesta"><button id="btnCaptcha">Verificar</button>
+<ul id="lista"><li>Leche</li></ul><button id="btnActualizar">Actualizar lista</button>
+<input id="cupon" style="display:none">
+<div id="zonaCookies"><button id="btnSuscribir">Suscribirme</button><div id="cookies">Usamos cookies <button id="btnAceptar">Aceptar</button></div></div></fieldset>
+<script>
+const $=id=>document.getElementById(id), ver=t=>$("resultado").textContent=t;
+$("btnPedido").onclick=()=>$("resumen").textContent=[document.querySelector("[name=pago]:checked").value,
+  $("bolsa").checked?"con bolsa":"sin bolsa",[...$("extras").selectedOptions].map(o=>o.value).join("+"),
+  $("foto").files.length?"con foto":"sin foto"].join(" | ");
+$("btnLimpiar").onclick=()=>$("resumen").textContent="";
+$("btnAlerta").onclick=()=>{alert("Bienvenido");ver("Alerta cerrada")};
+$("btnConfirmar").onclick=()=>ver(confirm("¿Vaciar?")?"Carrito vaciado":"Cancelado");
+$("btnPrompt").onclick=()=>ver("Cupón: "+prompt("Ingrese cupón"));
+$("btnVentana").onclick=()=>window.open("ayuda.html","ayuda","width=400,height=300");
+$("horarios").onclick=()=>ver("Horarios");
+$("doble").ondblclick=()=>ver("Doble clic detectado");
+$("derecho").oncontextmenu=e=>{e.preventDefault();$("menu").style.display="block"};
+$("devolver").onclick=()=>ver("Producto devuelto");
+let arrastrando=false;
+$("producto").onmousedown=()=>arrastrando=true;
+$("carrito").onmouseup=()=>{if(arrastrando)ver("Agregado: Arroz")};
+document.addEventListener("mouseup",()=>arrastrando=false);
+const a=1+Math.floor(Math.random()*9), b=1+Math.floor(Math.random()*9);
+$("pregunta").textContent=a+" + "+b;
+$("btnCaptcha").onclick=()=>ver(+$("respuesta").value===a+b?"Captcha correcto":"Captcha incorrecto");
+$("btnActualizar").onclick=()=>$("lista").innerHTML="<li>Leche</li>";
+$("btnAceptar").onclick=()=>$("cookies").remove();
+</script></body></html>
